@@ -1,0 +1,9 @@
+{
+  "_说明": "推荐直接跑 `python src/login.py` 自动生成本文件。下面是手动填写的备用方式。",
+  "_token": "登录公众号后台后，浏览器地址栏 URL 里 token= 后面的数字串",
+  "_cookie": "F12 → Network → 任意 mp.weixin.qq.com 请求 → Request Headers → Cookie 整行（必须含 slave_sid/slave_user 等鉴权字段）",
+  "_user_agent": "同一请求 Request Headers 里的 User-Agent 整行",
+  "token": "",
+  "cookie": "",
+  "user_agent": ""
+}

@@ -1,0 +1,9 @@
+{
+  "cutoff_date": "",
+  "page_size": 20,
+  "request_interval_min": 3,
+  "request_interval_max": 6,
+  "rest_every_pages": 10,
+  "rest_seconds": 30,
+  "save_workers": 3
+}

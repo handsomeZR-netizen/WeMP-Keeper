@@ -1,0 +1,29 @@
+# ============ 凭证（绝不提交，含登录 Cookie / token）============
+state/biz_info.json
+config/credentials*
+*.cookie
+*.env
+
+# ============ 运行时数据 & 产物（用户自己的归档内容，体积大且涉隐私）============
+state/articles.jsonl
+state/progress.json
+state/need_redo.json
+state/probe_response.json
+output/
+logs/
+tool/
+
+# ============ Python ============
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# ============ Claude / 编辑器 / 系统 ============
+.claude/
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
