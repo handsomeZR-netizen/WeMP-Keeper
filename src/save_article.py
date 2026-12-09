@@ -197,7 +197,7 @@ async def process_article(page, article: dict) -> str:
 
 
 async def worker(name, browser, queue, lock, progress, stats, total):
-    page = await browser.new_page(viewport={"width": 900, "height": 1200})
+    page = await browser.new_page(viewport={"width": 900, "height": 1200}, color_scheme="light")
     while True:
         try:
             idx, article = queue.get_nowait()

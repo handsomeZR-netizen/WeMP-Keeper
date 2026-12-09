@@ -132,22 +132,46 @@ python src/save_article.py --limit=3     # 先跑 3 篇冒烟
 
 ---
 
+## 🧩 单文件离线导出 & 打包交付（进阶）
+
+除了默认的 `output/html/<dir>/index.html + images/` 目录格式，新增的 `src/export_standalone.py` 支持直接产出**单文件自包含 HTML**（全部图片、SVG、内联背景图与 CSS 转 Base64 内嵌，断网双击即可看）与**浅色模式标准 A4 PDF**，并附带 `src/pack_delivery.py` 一键打包：
+
+- **强制浅色模式**：`color_scheme="light"` + `color-scheme: light only`，避免在深色系统下导出黑底文章或 PDF 配色偏移。
+- **线性无损瘦身**：自动移除死链 `preload` 与微信外部样式表里未使用的界面图标 `data:image`（实测单篇可瘦身 40%+），正文图文与布局零损失。
+- **可见持久化浏览器模式（`--headed`）**：复用 `state/browser_profile` Cookie；若中途遇到微信验证弹窗会自动暂停，在弹出的窗口里手动完成验证后按回车即可从断点继续，PDF 仍由本地无头内核纯离线渲染。
+- **跨文章资源缓存 & 多格式输入**：支持 `state/articles.jsonl`、JSON 清单、TXT/TSV 链接表及 `--url` 单篇导出。
+
+```bash
+# 使用已有文章清单，以可见持久化浏览器模式导出单文件 HTML + A4 PDF
+python src/export_standalone.py --input state/articles.jsonl --headed --delay-min 4.0 --delay-max 8.0
+
+# 仅导出单篇文章
+python src/export_standalone.py --url "https://mp.weixin.qq.com/s/你的文章链接" --headed
+
+# 打包成 UTF-8-BOM 目录 CSV + PDF/HTML 双 ZIP 归档（适合邮箱超大附件或网盘分享）
+python src/pack_delivery.py --manifest state/articles.jsonl --prefix my_account_2026
+```
+
+---
+
 ## 📂 项目结构
 
 ```
 WeMP-Keeper/
 ├── src/
-│   ├── login.py          # 扫码登录，自动抓 token + 完整 Cookie
-│   ├── fetch_list.py     # 调 appmsgpublish 分页拉全部文章元数据
-│   ├── save_article.py   # Playwright 实时渲染 → HTML + PDF（二合一）
-│   ├── build_excel.py    # 生成标题+时间的 Excel 索引
-│   ├── check_quality.py  # 质检：揪出验证页/缺失/异常
-│   ├── probe.py          # 调试用：探测接口真实返回结构
-│   ├── main.py           # 主编排
-│   └── utils.py          # 路径、配置、文件名清洗、重试
-├── config/settings.json  # 配置
-├── state/                # 凭证 & 中间数据（gitignore，不上传）
-├── output/               # 最终产物（gitignore，不上传）
+│   ├── login.py              # 扫码登录，自动抓 token + 完整 Cookie
+│   ├── fetch_list.py         # 调 appmsgpublish 分页拉全部文章元数据
+│   ├── save_article.py       # Playwright 实时渲染 → HTML + PDF（目录版）
+│   ├── export_standalone.py  # 单文件 Base64 HTML + 浅色 A4 PDF（支持 --headed 人工过验证）
+│   ├── pack_delivery.py      # 生成目录 CSV 并打包校验 PDF/HTML ZIP 归档
+│   ├── build_excel.py        # 生成标题+时间的 Excel 索引
+│   ├── check_quality.py      # 质检：揪出验证页/缺失/异常
+│   ├── probe.py              # 调试用：探测接口真实返回结构
+│   ├── main.py               # 主编排
+│   └── utils.py              # 路径、配置、文件名清洗、重试
+├── config/settings.json      # 配置
+├── state/                    # 凭证 & 中间数据（gitignore，不上传）
+├── output/                   # 最终产物（gitignore，不上传）
 └── requirements.txt
 ```
 

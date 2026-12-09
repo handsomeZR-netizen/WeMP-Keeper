@@ -9,9 +9,13 @@ state/articles.jsonl
 state/progress.json
 state/need_redo.json
 state/probe_response.json
+state/browser_profile/
+.browser_profile/
+export_report.json
 output/
 logs/
 tool/
+*.zip
 
 # ============ Python ============
 __pycache__/
